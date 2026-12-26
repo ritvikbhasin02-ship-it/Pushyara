@@ -36,42 +36,43 @@ const EN = {
   inThis: 'Jump to a chapter', chaptersBtn: 'Chapters', lifeReport: 'Life Report',
   lagna: 'Lagna', moon: 'Moon', running: 'Now running', until: 'until',
   kundliKey: 'Numbers are <strong>signs</strong> (1 Aries … 12 Pisces). Houses are fixed boxes: the top diamond is the <strong>1st house</strong>, then anticlockwise.',
-  how: 'This report starts from a calculation of the sky at your birth (sidereal zodiac, Lahiri ayanamsa, whole-sign houses, Vimshottari dashas). The reading itself is classical Jyotish tradition. Treat it as a map of tendencies and timing, not a verdict.',
+  how: 'This report starts from a calculation of the sky at your birth (sidereal zodiac, Lahiri ayanamsa, whole-sign houses, Vimshottari dashas). The reading itself is Jyotish tradition, much of it as taught today, and it has not been shown to predict events. Treat it as a map of tendencies and timing, not a verdict.',
   timeNote: { exact: 'You marked the birth time as exact.', 15: 'You marked the birth time as accurate to about 15 minutes.', 60: 'You marked the birth time as accurate to about an hour, so lagna-based parts are less certain.', unknown: 'The birth time is not known, so everything that depends on the lagna and houses is uncertain. Moon-based parts hold better.' },
   stable: (s, a, b) => `The lagna stays ${s} from ${a} minutes before to ${b} minutes after the time given.`,
-  markIt: 'Each pattern below is specific enough to be wrong. Mark it <em>This is me</em> or <em>Not me</em>. If it does not match your life, skip the advice attached to it.',
+  markIt: 'Test each pattern below against your own life. Mark it <em>This is me</em> or <em>Not me</em>. If it does not match your life, skip the advice attached to it.',
+  gentle: 'These are gentle modern readings of older rules. The old texts also give harsher results, including for lifespan, marriage and children, and we do not present those as predictions.',
   pro: 'Health, money, legal and mental-health decisions belong with qualified professionals. If low mood lasts more than two weeks, talk to a doctor or counsellor.',
   match: 'Does this match you?', me: 'This is me', notMe: 'Not me',
   rising: (s, l, h, area) => `Your rising sign is ${s}, ruled by ${l}, which sits in your ${h} (${area}).`,
   moonLine: (s, h, n, l) => `Your Moon, your mind, is in ${s}, in the ${h}, in ${n} nakshatra (ruled by ${l}).`,
   strongLine: (p, d, h) => `${p} is strong (${d}) in your ${h}.`,
-  ak: p => `Your soul’s teacher (Atmakaraka) is ${p}.`, kl: s => `Your Karakamsa, the soul’s sign, is ${s}.`,
+  ak: p => `Your Atmakaraka, called the soul significator in Jaimini astrology, is ${p}.`, kl: s => `Your Karakamsa, the Atmakaraka’s navamsa sign in Jaimini astrology, is ${s}.`,
   nodes: (a, b) => `Rahu in your ${a}, Ketu in your ${b}:`, ten: (p, h) => `Your work house is ruled by ${p}, placed in your ${h}.`,
   teachersIntro: 'Each planet is a teacher with one lesson for you. Open each to read where it sits and what it asks.',
   retro: 'retrograde', combust: 'combust', practice: 'Practice', lesson: 'The lesson', now: 'now',
-  lifeIntro: 'Vimshottari dashas divide life into chapters, each led by one planet. Look back at the past chapters: do the themes fit what you lived?',
-  cols: { chapter: 'Chapter', age: 'Age', dates: 'Dates', about: 'What it is about', date: 'Date', event: 'Event', house: 'House', brings: 'What it tends to bring', month: 'Month', period: 'Period', focus: 'Focus', day: 'Day', grade: 'Grade', tara: 'Tara', rk: 'Rahu Kaal' },
+  lifeIntro: 'Vimshottari dashas divide life into chapters, each led by one planet. What follows is what the tradition reads, not a fact about you. Look back at the past chapters: do the themes fit what you lived?',
+  cols: { chapter: 'Chapter', age: 'Age', dates: 'Dates', about: 'What it is about', date: 'Date', event: 'Event', house: 'House', brings: 'What the tradition reads here', month: 'Month', period: 'Period', focus: 'Focus', day: 'Day', grade: 'Grade', tara: 'Tara', rk: 'Rahu Kaal' },
   nowCh: (p, d) => `Now: the ${p} chapter (until ${d})`, nextCh: (p, d) => `Next: the ${p} chapter, from ${d}`,
   rules: (p, h, area) => `${p} rules your ${h} (${area}):`,
   inAd: (a, b, d) => `You are in ${a}–${b} until ${d}.`, then: 'Then', from: 'from',
   satTitle: 'Saturn’s long transit', dhaiya: 'Saturn is in the 4th or 8th from your Moon (dhaiya): a slower, heavier stretch for home or shared matters. Keep routines simple and finish what is started.',
   bigTurns: 'The big turns in the next 12 months', turns: (b, x) => `${b} turns ${x === 'retrograde' ? 'retrograde' : 'direct'}`, enters: (b, s) => `${b} enters ${s}`,
   fromMoon: n => `${EN.ord(n)} from Moon`, fromLagna: n => `${EN.ord(n)} from lagna`, pause: 'A pause point: review rather than start.',
-  monthsIntro: 'Slow planets set the weather of each month. Jupiter in a good house from your Moon opens doors; Saturn in a good house rewards effort.',
-  focusJ: a => `Openings in ${a}`, focusS: a => `Effort pays in ${a}`, slow: 'Slow and steady; protect energy', cons: 'Consolidate; finish what is open',
+  monthsIntro: 'In this tradition the slow planets set the tone of each month: Jupiter in a good house from your Moon is read as opening doors, Saturn in a good house as rewarding effort.',
+  focusJ: a => `Openings in ${a}`, focusS: a => `Read as rewarding effort in ${a}`, slow: 'Slow and steady; protect energy', cons: 'Consolidate; finish what is open',
   weekIntro: 'Graded from the Moon’s house counted from your natal Moon (Chandra bala) and your tara. Start important things on A days; on C days, keep to routine.',
   chandrashtama: 'Chandrashtama',
-  yoursIntro: 'The Gita’s first practical teaching: put your full effort into what is yours, and let go of what is not. For each area of life:',
+  yoursIntro: 'An idea drawn from Bhagavad Gita 2.47, that your business is with action and not with its fruit, applied to each area of life:',
   ruledBy: (l, h) => `Ruled by ${l}, placed in your ${h}.`, yours: 'Yours to do', notYours: 'Not yours to carry',
   gitaIntro: 'Each verse below was chosen for the period you are living through. Read the plain meaning first; the Sanskrit is there if you want it.',
   gitaNote: 'Linking planets to Gita themes is a modern teaching aid, not scripture.',
   gita: k => `Bhagavad Gita ${k}`, why: 'Why this verse is here for you:', simple: 'In simple words:', words: 'What the words mean', sanskrit: 'Read it in Sanskrit', tryWeek: 'Try this week:',
   forCh: p => `For your ${p} chapter:`, forAd: p => `For the ${p} sub-period:`,
-  ifthen: 'Plans written as “if…, then I will…” are followed far more often than intentions. Write three of your own:',
+  ifthen: 'A 2006 review of 94 studies (Gollwitzer and Sheeran) found that “if…, then I will…” plans helped people reach their goals, with a medium-to-large effect. Write three of your own:',
   plan: n => `Plan ${n}`, ph: ['If it is 11 PM and I feel restless, then I will open tonight’s lesson.', 'If a hard conversation is due, then I will have it on an A day before noon.', 'If I catch myself worrying about the outcome, then I will write the next small step.'], saved: 'Saved.',
-  trackIntro: 'Every timed statement in this report is listed here. When its window arrives, mark what actually happened. Your score shows how well this chart reads your life, and it sharpens which parts to trust.',
+  trackIntro: 'Every timed statement in this report is listed here. When its window arrives, mark what actually happened. Your score is your own record of what matched; it is not a scientific test of astrology.',
   happened: 'Happened', partly: 'Partly', didnt: 'Didn’t', checkBack: d => `Check back from ${d}`, score: 'Your hit rate', marked: (n, t) => `${n} of ${t} marked`, noScore: 'Mark a few to see your hit rate.',
-  pWeekA: 'An easier day: what you start today should meet less resistance.', pWeekB: 'An ordinary day: steady work goes fine; nothing pushes for or against you.', pWeekC: 'A heavier day: delays, tiredness or friction are more likely. Routine works better than new starts.',
+  pWeekA: 'Graded an easier day: the tradition expects less resistance to what you start.', pWeekB: 'An ordinary day: steady work goes fine; nothing pushes for or against you.', pWeekC: 'Graded a heavier day: the tradition expects more delay or friction and favours routine over new starts.',
   pAd: (a, b) => `${a}–${b} period:`,
   letterIntro: 'A short personal letter that ties the report together, written by Claude from the facts above only.', writeLetter: 'Write the letter', rewrite: 'Rewrite the letter', writing: 'Writing…', letterOff: 'The letter can be written when the app runs inside Claude.',
   cannot: 'What this report cannot do', cannotP: 'It cannot know what other people will decide, or promise outcomes. Timings are windows, not exact days. Use it alongside good sense and good advice, and come back each month to mark what matched in your prediction tracker.',
@@ -94,42 +95,43 @@ const HI = Object.assign({}, EN, {
   inThis: 'किसी अध्याय पर जाएँ', chaptersBtn: 'अध्याय', lifeReport: 'जीवन रिपोर्ट',
   lagna: 'लग्न', moon: 'चंद्रमा', running: 'अभी चल रही', until: 'तक',
   kundliKey: 'अंक <strong>राशियाँ</strong> हैं (1 मेष … 12 मीन)। भाव तय खाने हैं: ऊपर का बीच वाला खाना <strong>पहला भाव</strong> है, फिर उल्टी घड़ी की दिशा में।',
-  how: 'यह रिपोर्ट आपके जन्म के समय के आकाश की गणना से बनी है (निरयण राशिचक्र, लाहिरी अयनांश, पूरी राशि वाले भाव, विंशोत्तरी दशा)। पढ़त पारंपरिक ज्योतिष के अनुसार है। इसे फ़ैसला नहीं, स्वभाव और समय का नक्शा मानिए।',
+  how: 'यह रिपोर्ट आपके जन्म के समय के आकाश की गणना से बनी है (निरयण राशिचक्र, लाहिरी अयनांश, पूरी राशि वाले भाव, विंशोत्तरी दशा)। पढ़त ज्योतिष परंपरा के अनुसार है, उसका बड़ा हिस्सा आज जैसा सिखाया जाता है, और यह साबित नहीं हुआ कि इससे घटनाएँ पहले बताई जा सकती हैं। इसे फ़ैसला नहीं, स्वभाव और समय का नक्शा मानिए।',
   timeNote: { exact: 'आपने जन्म समय को सटीक बताया है।', 15: 'आपने जन्म समय को लगभग 15 मिनट तक सही बताया है।', 60: 'आपने जन्म समय को लगभग एक घंटे तक सही बताया है, इसलिए लग्न वाली बातें कम पक्की हैं।', unknown: 'जन्म समय पता नहीं है, इसलिए लग्न और भावों पर टिकी हर बात अनिश्चित है। चंद्रमा वाली बातें ज़्यादा भरोसेमंद हैं।' },
   stable: (s, a, b) => `दिए गए समय से ${a} मिनट पहले से ${b} मिनट बाद तक लग्न ${s} ही रहता है।`,
-  markIt: 'नीचे की हर बात इतनी साफ़ लिखी है कि गलत भी हो सकती है। उसे <em>यह मैं हूँ</em> या <em>यह मैं नहीं</em> चुनें। जो आपकी ज़िंदगी से मेल न खाए, उसकी सलाह छोड़ दें।',
+  markIt: 'नीचे की हर बात को अपने जीवन से मिलाकर परखिए। उसे <em>यह मैं हूँ</em> या <em>यह मैं नहीं</em> चुनें। जो आपकी ज़िंदगी से मेल न खाए, उसकी सलाह छोड़ दें।',
+  gentle: 'ये पुराने नियमों की नरम, आज की व्याख्याएँ हैं। पुराने ग्रंथ इनसे कठोर फल भी बताते हैं, जैसे आयु, विवाह और संतान के बारे में; हम उन्हें भविष्यवाणी के रूप में नहीं देते।',
   pro: 'सेहत, पैसे, कानून और मानसिक स्वास्थ्य के फ़ैसले योग्य जानकार से ही लें। अगर उदासी दो हफ़्ते से ज़्यादा रहे, तो डॉक्टर या काउंसलर से बात करें।',
   match: 'क्या यह आप पर सही बैठता है?', me: 'यह मैं हूँ', notMe: 'यह मैं नहीं',
   rising: (s, l, h, area) => `आपका लग्न ${s} है, जिसके स्वामी ${l} आपके ${h} (${area}) में हैं।`,
   moonLine: (s, h, n, l) => `आपका चंद्रमा, यानी आपका मन, ${s} राशि में, ${h} में, ${n} नक्षत्र में है (स्वामी ${l})।`,
   strongLine: (p, d, h) => `${p} आपके ${h} में बलवान (${d}) हैं।`,
-  ak: p => `आपकी आत्मा के गुरु (आत्मकारक) ${p} हैं।`, kl: s => `आपका कारकांश, यानी आत्मा की राशि, ${s} है।`,
+  ak: p => `जैमिनी ज्योतिष में आत्मा का कारक कहलाने वाला आपका आत्मकारक ${p} है।`, kl: s => `आपका कारकांश (जैमिनी ज्योतिष में आत्मकारक की नवांश राशि) ${s} है।`,
   nodes: (a, b) => `राहु आपके ${a} में, केतु ${b} में:`, ten: (p, h) => `आपके कर्म भाव के स्वामी ${p} हैं, जो आपके ${h} में बैठे हैं।`,
   teachersIntro: 'हर ग्रह एक गुरु है जिसकी आपके लिए एक सीख है। हर एक को खोलकर पढ़ें कि वह कहाँ है और क्या माँगता है।',
   retro: 'वक्री', combust: 'अस्त', practice: 'अभ्यास', lesson: 'सीख', now: 'अभी',
-  lifeIntro: 'विंशोत्तरी दशा जीवन को अध्यायों में बाँटती है, हर अध्याय का नेतृत्व एक ग्रह करता है। बीते अध्यायों को देखें: क्या उनकी बातें आपके जिए हुए से मेल खाती हैं?',
-  cols: { chapter: 'अध्याय', age: 'उम्र', dates: 'तारीखें', about: 'किस बारे में', date: 'तारीख', event: 'घटना', house: 'भाव', brings: 'आमतौर पर क्या लाता है', month: 'महीना', period: 'दशा', focus: 'ध्यान', day: 'दिन', grade: 'ग्रेड', tara: 'तारा', rk: 'राहु काल' },
+  lifeIntro: 'विंशोत्तरी दशा जीवन को अध्यायों में बाँटती है, हर अध्याय का नेतृत्व एक ग्रह करता है। आगे जो लिखा है वह परंपरा की पढ़त है, आपके बारे में तथ्य नहीं। बीते अध्यायों को देखें: क्या उनकी बातें आपके जिए हुए से मेल खाती हैं?',
+  cols: { chapter: 'अध्याय', age: 'उम्र', dates: 'तारीखें', about: 'किस बारे में', date: 'तारीख', event: 'घटना', house: 'भाव', brings: 'परंपरा इसे कैसे पढ़ती है', month: 'महीना', period: 'दशा', focus: 'ध्यान', day: 'दिन', grade: 'ग्रेड', tara: 'तारा', rk: 'राहु काल' },
   nowCh: (p, d) => `अभी: ${p} का अध्याय (${d} तक)`, nextCh: (p, d) => `आगे: ${p} का अध्याय, ${d} से`,
   rules: (p, h, area) => `${p} आपके ${h} (${area}) के स्वामी हैं:`,
   inAd: (a, b, d) => `आप ${d} तक ${a}–${b} दशा में हैं।`, then: 'उसके बाद', from: 'से',
   satTitle: 'शनि का लंबा गोचर', dhaiya: 'शनि आपके चंद्रमा से चौथे या आठवें में है (ढैया): घर या साझा मामलों में धीमा, भारी समय। दिनचर्या सरल रखें और शुरू किया काम पूरा करें।',
   bigTurns: 'अगले 12 महीनों के बड़े मोड़', turns: (b, x) => `${b} ${x === 'retrograde' ? 'वक्री' : 'मार्गी'} होंगे`, enters: (b, s) => `${b} का ${s} में प्रवेश`,
   fromMoon: n => `चंद्रमा से ${n}`, fromLagna: n => `लग्न से ${n}`, pause: 'रुककर देखने का समय: नया शुरू करने से ज़्यादा समीक्षा करें।',
-  monthsIntro: 'धीमे ग्रह हर महीने का मौसम तय करते हैं। चंद्रमा से अच्छे भाव में गुरु दरवाज़े खोलते हैं; अच्छे भाव में शनि मेहनत का फल देते हैं।',
-  focusJ: a => `${a} में अवसर`, focusS: a => `${a} में मेहनत का फल`, slow: 'धीरे और स्थिर; ऊर्जा बचाएँ', cons: 'मज़बूती दें; अधूरे काम पूरे करें',
+  monthsIntro: 'इस परंपरा में धीमे ग्रह हर महीने का मिज़ाज तय करते माने जाते हैं: चंद्रमा से अच्छे भाव में गुरु को अवसर देने वाला और अच्छे भाव में शनि को मेहनत का फल देने वाला पढ़ा जाता है।',
+  focusJ: a => `${a} में अवसर`, focusS: a => `परंपरा में ${a} में मेहनत का फल`, slow: 'धीरे और स्थिर; ऊर्जा बचाएँ', cons: 'मज़बूती दें; अधूरे काम पूरे करें',
   weekIntro: 'आपके जन्म चंद्रमा से गोचर चंद्रमा के भाव (चंद्र बल) और तारा से ग्रेड दिया गया है। ज़रूरी काम A दिनों पर शुरू करें; C दिनों पर दिनचर्या पर टिके रहें।',
   chandrashtama: 'चंद्राष्टम',
-  yoursIntro: 'गीता की पहली व्यावहारिक सीख: जो आपका है उसमें पूरी मेहनत लगाइए, और जो आपका नहीं उसे छोड़ दीजिए। जीवन के हर क्षेत्र के लिए:',
+  yoursIntro: 'भगवद्गीता 2.47 का विचार, कि आपका अधिकार कर्म पर है, उसके फल पर नहीं, जीवन के हर क्षेत्र पर लागू करके:',
   ruledBy: (l, h) => `स्वामी ${l}, आपके ${h} में।`, yours: 'आपके करने का', notYours: 'जो आपको ढोना नहीं है',
   gitaIntro: 'नीचे का हर श्लोक उस समय के लिए चुना गया है जिससे आप गुज़र रहे हैं। पहले सरल अर्थ पढ़ें; संस्कृत भी दी गई है।',
   gitaNote: 'ग्रहों को गीता के विषयों से जोड़ना आज का एक सिखाने का तरीका है, शास्त्र नहीं।',
   gita: k => `भगवद्गीता ${k}`, why: 'यह श्लोक आपके लिए क्यों:', simple: 'सरल शब्दों में:', words: 'शब्दों के अर्थ', sanskrit: 'संस्कृत में पढ़ें', tryWeek: 'इस हफ़्ते करके देखें:',
   forCh: p => `आपके ${p} अध्याय के लिए:`, forAd: p => `${p} की अंतर्दशा के लिए:`,
-  ifthen: '“अगर…, तो मैं…” की तरह लिखी योजनाएँ सिर्फ़ इरादों से कहीं ज़्यादा निभाई जाती हैं। अपनी तीन लिखिए:',
+  ifthen: '94 अध्ययनों की 2006 की एक समीक्षा (Gollwitzer और Sheeran) में पाया गया कि “अगर…, तो मैं…” वाली योजनाओं से लक्ष्य पाने में मदद मिली, असर मध्यम से बड़ा था। अपनी तीन लिखिए:',
   plan: n => `योजना ${n}`, ph: ['अगर रात के 11 बजे मन बेचैन हो, तो मैं आज का पाठ खोलूँगा।', 'अगर कोई मुश्किल बात करनी है, तो मैं A दिन पर दोपहर से पहले करूँगा।', 'अगर मैं नतीजे की चिंता करने लगूँ, तो मैं अगला छोटा कदम लिखूँगा।'], saved: 'सहेज लिया।',
-  trackIntro: 'इस रिपोर्ट की हर समय वाली बात यहाँ है। जब उसका समय आए, तो लिखिए कि असल में क्या हुआ। आपका स्कोर दिखाएगा कि यह कुंडली आपकी ज़िंदगी को कितना सही पढ़ती है, और किन हिस्सों पर भरोसा करना है।',
+  trackIntro: 'इस रिपोर्ट की हर समय वाली बात यहाँ है। जब उसका समय आए, तो लिखिए कि असल में क्या हुआ। आपका स्कोर आपका अपना रिकॉर्ड है कि क्या मेल खाया; यह ज्योतिष की वैज्ञानिक जाँच नहीं है।',
   happened: 'हुआ', partly: 'कुछ हद तक', didnt: 'नहीं हुआ', checkBack: d => `${d} से देखें`, score: 'आपका सही होने का प्रतिशत', marked: (n, t) => `${t} में से ${n} चुने`, noScore: 'प्रतिशत देखने के लिए कुछ बातें चुनें।',
-  pWeekA: 'आसान दिन: आज जो शुरू करेंगे उसमें रुकावट कम आनी चाहिए।', pWeekB: 'सामान्य दिन: रोज़ का काम ठीक चलेगा; न ज़्यादा साथ, न ज़्यादा विरोध।', pWeekC: 'भारी दिन: देरी, थकान या खटपट की संभावना ज़्यादा। नई शुरुआत से बेहतर दिनचर्या।',
+  pWeekA: 'आसान माना गया दिन: परंपरा के अनुसार आज की शुरुआत में रुकावट कम रहती है।', pWeekB: 'सामान्य दिन: रोज़ का काम ठीक चलेगा; न ज़्यादा साथ, न ज़्यादा विरोध।', pWeekC: 'भारी माना गया दिन: परंपरा देरी या खटपट बताती है और नई शुरुआत से बेहतर दिनचर्या मानती है।',
   pAd: (a, b) => `${a}–${b} दशा:`,
   letterIntro: 'एक छोटा निजी पत्र जो पूरी रिपोर्ट को जोड़ता है, सिर्फ़ ऊपर के तथ्यों से Claude द्वारा लिखा गया।', writeLetter: 'पत्र लिखें', rewrite: 'पत्र दोबारा लिखें', writing: 'लिखा जा रहा है…', letterOff: 'पत्र तब लिखा जा सकता है जब ऐप Claude के अंदर चल रहा हो।',
   cannot: 'यह रिपोर्ट क्या नहीं कर सकती', cannotP: 'यह नहीं जान सकती कि दूसरे लोग क्या फ़ैसला करेंगे, और नतीजों का वादा नहीं कर सकती। समय एक खिड़की है, सटीक दिन नहीं। इसे समझदारी और अच्छी सलाह के साथ इस्तेमाल करें, और हर महीने ट्रैकर में लिखें कि क्या मेल खाया।',
@@ -410,7 +412,7 @@ async function renderReport(id) {
   sec.push(`<nav class="card" id="r-index" aria-label="${T.inThis}" style="margin-top:18px"><div class="eyebrow">${T.inThis}</div><ol class="chapters">${chapterTitles.map((t, i) => `<li><button type="button" data-go="${ids[i]}"><b>${i + 1}</b><span>${esc(t)}</span></button></li>`).join('')}</ol></nav>`);
   sec.push(`${head(0)}<p>${T.how}</p>
     <ul><li>${esc(T.timeNote[r.input.conf] || '')} ${esc(T.stable(S(c.lagna), f.lagnaStable.before, f.lagnaStable.after))}</li>
-    <li>${T.markIt}</li><li>${T.pro}</li></ul>${checksHTML(p0, T)}`);
+    <li>${T.gentle}</li><li>${T.markIt}</li><li>${T.pro}</li></ul>${checksHTML(p0, T)}`);
   const who = [claim('lagna', `<p><strong>${esc(T.rising(S(c.lagna), PN(lagLord), H(P[lagLord].house), T.area[P[lagLord].house]))}</strong> ${esc(lib(L.planet_in_house, `${lagLord}-${P[lagLord].house}`))}</p>`),
                claim('moon', `<p><strong>${esc(T.moonLine(S(moon.sign), H(moon.house), T.naks[moon.nak], PN(NAK_LORD[moon.nak % 9])))}</strong> ${esc(lib(L.planet_in_house, `Moon-${moon.house}`))}</p>`)];
   for (const p of strong.filter(p => p !== lagLord && p !== 'Moon').slice(0, 3)) who.push(claim('s-' + p, `<p><strong>${esc(T.strongLine(PN(p), T.dig[P[p].dignity], H(P[p].house)))}</strong> ${esc(lib(L.planet_in_house, `${p}-${P[p].house}`))} ${esc(lib(L.dignity, P[p].dignity))}</p>`));
@@ -419,7 +421,7 @@ async function renderReport(id) {
     const hi = T === HI;
     const mine = p0.unknown ? strong.map(p => `<div class="claim"><p><strong>${esc(PN(p))} · ${esc(T.dig[P[p].dignity])} (${esc(S(P[p].sign))})</strong> ${esc(lib(L.dignity, P[p].dignity))}</p></div>`).join('') || `<p>${hi ? 'उस दिन कोई ग्रह अपनी या उच्च राशि में नहीं था।' : 'No planet was in its own or exalted sign that day.'}</p>` : who.join('');
     const rest = p0.unknown ? T.chapters.slice(2, 12) : T.chapters.slice(2, 12);
-    v.innerHTML = sec[0] + `<h2>${hi ? 'मेरी कुंडली' : 'My chart'}</h2>${chartTable(p0, T)}${periods(p0, T)}${checksHTML(p0, T)}<h2>${esc(T.chapters[1])}</h2>${mine}
+    v.innerHTML = sec[0] + `<h2>${hi ? 'मेरी कुंडली' : 'My chart'}</h2>${chartTable(p0, T)}${periods(p0, T)}${checksHTML(p0, T)}<h2>${esc(T.chapters[1])}</h2><p class="muted">${T.gentle}</p>${mine}
       <div class="card" style="margin-top:20px"><p><strong>${p0.unknown ? (hi ? 'बाकी अध्यायों के लिए जन्म समय चाहिए' : 'The other chapters need a birth time') : (hi ? 'बाकी अध्याय ₹499 की रिपोर्ट में हैं' : 'The other chapters are the ₹499 report')}</strong></p><ul>${rest.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       ${p0.unknown ? '' : `<p class="small muted">${hi ? 'यह अभी बिक्री पर नहीं है।' : 'It is not on sale yet.'}</p>`}<div class="row"><a class="btn ghost" href="#report">${esc(T.allReports)}</a></div></div>${A.support(hi)}`;
     wire(); A.fitTables(v);
@@ -433,7 +435,7 @@ async function renderReport(id) {
     ${claim('kl', `<p><strong>${esc(T.kl(S(f.karakamsa)))}</strong> ${esc(lib(L.purpose.karakamsa, J.SIGNS[f.karakamsa]))}</p>`)}
     ${claim('nodes', `<p><strong>${esc(T.nodes(H(f.rahuHouse), H(f.ketuHouse)))}</strong> ${esc(lib(L.purpose.nodes, String(f.rahuHouse)))}</p>`)}
     ${claim('ten', `<p><strong>${esc(T.ten(PN(ten), H(P[ten].house)))}</strong> ${esc(lib(L.planet_in_house, `${ten}-${P[ten].house}`))}</p>`)}
-    ${akVerse ? verseHTML(akVerse, T === HI ? `${PN(ak)} आपकी आत्मा के गुरु हैं, और उनकी सीख है ${THEME[ak]}।` : `${ak} is your soul's teacher, and its lesson is ${THEME[ak]}.`, T) : ''}`);
+    ${akVerse ? verseHTML(akVerse, T === HI ? `${PN(ak)} आपका आत्मकारक है; इसकी सीख को ${THEME[ak]} से जोड़ा गया है (आज की व्याख्या)।` : `${ak} is your Atmakaraka; a modern reading links its lesson with ${THEME[ak]}.`, T) : ''}`);
   sec.push(`${head(3)}<p class="muted">${T.teachersIntro}</p>` +
     Object.keys(P).map(p => { const q = P[p], PL = L.planets[p] || {}; return `<details class="card" style="margin:10px 0"><summary><strong>${esc(PN(p))}</strong> <span class="muted small">· ${S(q.sign)} · ${H(q.house)}${q.dignity ? ' · ' + T.dig[q.dignity] : ''}${q.retro ? ' · ' + T.retro : ''}${q.combust ? ' · ' + T.combust : ''}</span></summary>
       <p>${esc(lib(PL, 'life_lesson'))}</p><p>${esc(lib(L.planet_in_house, `${p}-${q.house}`))}</p>${q.dignity ? `<p class="small">${esc(lib(L.dignity, q.dignity))}</p>` : ''}${q.retro ? `<p class="small">${esc(lib(L.dignity, 'retro'))}</p>` : ''}${q.combust ? `<p class="small">${esc(lib(L.dignity, 'combust'))}</p>` : ''}
@@ -498,7 +500,7 @@ async function renderReport(id) {
         `Strong: ${strong.join(', ') || 'none'}`, `Yogas: ${f.yogas.map(y => y.name).join(', ') || 'none'}`, `Current chapter ${f.current.md} until ${f.fmt(md ? md.end : f.current.adEnd)}; sub-period ${f.current.ad} until ${f.fmt(f.current.adEnd)}`, nextMd ? `Next chapter ${nextMd.lord} from ${f.fmt(nextMd.start, { month: 'long', year: 'numeric' })}` : '',
         `Saturn long transit: ${f.sadeSati || 'none'}`, `Confirmed by reader: ${Object.entries(r.confirms).filter(([, x]) => x === 'yes').map(([k]) => k).join(', ') || 'none yet'}; rejected: ${Object.entries(r.confirms).filter(([, x]) => x === 'no').map(([k]) => k).join(', ') || 'none'}`].filter(Boolean).join('\n');
       const langRule = T === HI ? 'Write in simple, warm, everyday Hindi (Devanagari), addressing the reader as "आप". Planet names in Hindi (शनि, गुरु, केतु…).' : 'Write in plain warm English, second person.';
-      const prompt = `You are writing the closing letter of a Vedic astrology Life Report for ${first}. Use ONLY these computed facts; do not add any other placements, dates or predictions:\n${factsTxt}\n\nInterpretation notes you may draw on:\nAtmakaraka: ${lib(LIB.purpose.AK, ak)}\nCurrent chapter lesson: ${lib(LIB.dasha[f.current.md], 'lesson')}\nNext chapter lesson: ${nextMd ? lib(LIB.dasha[nextMd.lord], 'lesson') : ''}\n\n${langRule} 230–300 words, short paragraphs. Structure: (1) name what this person has likely been carrying, specific to the facts, without flattery; (2) what this current chapter is teaching and how hardship here is training, not punishment; (3) what is in their hands this month (two concrete actions) and what to leave to God; (4) close with Bhagavad Gita 2.47 in one plain line and one sentence of steady hope. Rules: no fear words, no guarantees, no "must/should", no gemstones, pujas or paid remedies, no medical or financial directives, no exact-day predictions. Do not mention that you are an AI. Return only the letter text.`;
+      const prompt = `You are writing the closing letter of a Vedic astrology Life Report for ${first}. Use ONLY these computed facts; do not add any other placements, dates or predictions:\n${factsTxt}\n\nInterpretation notes you may draw on:\nAtmakaraka: ${lib(LIB.purpose.AK, ak)}\nCurrent chapter lesson: ${lib(LIB.dasha[f.current.md], 'lesson')}\nNext chapter lesson: ${nextMd ? lib(LIB.dasha[nextMd.lord], 'lesson') : ''}\n\n${langRule} 230–300 words, short paragraphs. Structure: (1) describe the themes the tradition links with these facts, worded as tradition (for example "in this tradition"), without flattery and without claiming to know what this person has felt or lived through; (2) what the tradition says the current chapter teaches, including how it reads hardship as training rather than punishment; (3) what is in their hands this month (two concrete actions) and what to leave to God; (4) close with Bhagavad Gita 2.47 in one plain line and one sentence of steady hope. Rules: no fear words, no guarantees, no "must/should", no gemstones, pujas or paid remedies, no medical or financial directives, no exact-day predictions. Do not mention that you are an AI. Return only the letter text.`;
       try { const res = await sample(prompt, { modelTier: 'default', onText: ({ text }) => { box.textContent = text; } }); r[letterKey] = String(res.text || '').slice(0, 4000); box.textContent = r[letterKey]; await saveReport(r); btn.textContent = T.rewrite; }
       catch (e) { box.textContent = e && e.code === 'not_granted' ? 'Letter writing is turned off for this app.' : 'The letter could not be written right now. Try again later.'; }
       btn.disabled = false; };

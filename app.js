@@ -370,7 +370,7 @@ function renderToday() {
 function renderBrief() {
   const el = $('#brief'); if (!el) return; el.textContent = '';
   const add = (tag, txt, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; n.textContent = txt; el.appendChild(n); return n; };
-  if (!daily || typeof daily !== 'object') { add('div', 'Tomorrow’s brief', 'eyebrow'); add('p', 'Your scheduled task writes it here each night before 11 PM: grade for the day, Moon and tara, Rahu Kaal, what to do and avoid, and the week and month ahead — each checked across several systems.', 'muted'); return; }
+  if (!daily || typeof daily !== 'object') { add('div', 'Tomorrow’s brief', 'eyebrow'); add('p', 'Your scheduled task writes it here each night before 11 PM: grade for the day, Moon and tara, Rahu Kaal, what to do and avoid, and the week and month ahead.', 'muted'); return; }
   const s = v => typeof v === 'string' ? v : '';
   const GRADE_WORD = { A: 'Strong day', B: 'Steady day', C: 'Go-slow day' };
   const top = add('div', `Brief for ${s(daily.date)}`, 'eyebrow');
